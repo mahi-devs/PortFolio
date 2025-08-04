@@ -17,3 +17,18 @@ const mobileMenu = document.getElementById('mobile-menu');
 menuBtn.addEventListener('click', () => {
   mobileMenu.classList.toggle('hidden');
 });
+
+const form = document.getElementById('contactForm');
+const success = document.getElementById('formSuccess');
+
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  success.classList.remove('hidden');
+  success.classList.add('animate-bounce');
+  form.reset();
+
+  setTimeout(() => {
+    success.classList.add('hidden');
+    success.classList.remove('animate-bounce');
+  }, 3000);
+});
